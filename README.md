@@ -1,82 +1,37 @@
-# Análise de Churn – Telco Customer Churn
+📊 **Projeto de Análise de Churn com Power BI**
 
-## Sobre o projeto
+Finalizei mais um projeto do meu portfólio de análise de dados: um dashboard desenvolvido no Power BI para investigar o cancelamento de clientes (*Customer Churn*) em uma empresa de telecomunicações.
 
-Este projeto tem como objetivo analisar o cancelamento de clientes (*Customer Churn*) de uma empresa de telecomunicações, utilizando o Power BI para explorar o perfil dos consumidores, as características dos contratos, as modalidades de pagamento e os serviços contratados.
+Utilizando a base **Telco Customer Churn**, disponibilizada no Kaggle, busquei identificar padrões de comportamento associados ao cancelamento, explorando características dos clientes, tempo de relacionamento, modalidades de contrato, formas de pagamento e serviços contratados.
 
-A análise busca identificar padrões associados ao cancelamento e compreender quais grupos de clientes apresentam maior propensão a encerrar seus contratos.
+A análise identificou uma taxa geral de cancelamento de **26,54%**. Ao investigar esse resultado, observei que o churn está mais concentrado entre clientes com menor tempo de relacionamento. Aqueles com até um ano de contrato apresentam uma taxa de cancelamento de **47,44%**, enquanto entre os clientes com cinco a seis anos de relacionamento esse percentual cai para **6,61%**.
 
-## Base de dados
+Esse comportamento também aparece na análise conjunta do tempo de relacionamento e da modalidade contratual: clientes recentes com contratos mensais representam **51,35% do total de cancelamentos**. O resultado evidencia uma concentração de churn entre consumidores que ainda não estabeleceram um relacionamento de longo prazo com a empresa.
 
-A base utilizada foi **Telco Customer Churn**, disponibilizada no Kaggle:
+Outro achado relevante está relacionado aos valores cobrados. Em todas as modalidades de contrato, os clientes que cancelaram apresentaram mensalidades médias superiores às dos clientes ativos. Essa diferença aumenta conforme o prazo contratual: parte de **18,80% nos contratos mensais** e chega a **44,60% nos contratos de dois anos**.
 
-[Telco Customer Churn – Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+Na análise do perfil dos consumidores, os clientes idosos e aqueles que não possuem dependentes apresentaram maiores taxas de cancelamento. Quanto às formas de pagamento, o *Electronic Check* se destacou com uma taxa de churn de **45,29%**, consideravelmente superior à taxa geral.
 
-O conjunto de dados contém informações sobre clientes, tempo de relacionamento com a empresa, valores cobrados, modalidades de contrato, formas de pagamento e serviços de telecomunicações contratados.
+Por fim, a análise dos serviços contratados revelou que clientes com maior quantidade de serviços adicionais tendem a apresentar menores taxas de cancelamento. Entretanto, os consumidores que contratam serviços de streaming apresentam taxas próximas de **38%**, tanto para Streaming TV quanto para Streaming Movies. Também foi observado que aproximadamente **78% dos clientes possuem algum plano de internet**.
 
-## Principais resultados
+Em conjunto, os resultados apontam que o cancelamento está especialmente concentrado entre clientes recentes, com contratos mensais e determinadas características de consumo e pagamento. Também sugerem que o maior tempo de relacionamento e a contratação de mais serviços adicionais estão associados a uma menor ocorrência de churn.
 
-### 1. Visão geral do cancelamento
+**🛠️ Ferramentas utilizadas:**
+- Power BI
+- DAX
+- Power Query
 
-A taxa geral de cancelamento identificada na base foi de **26,54%**, indicando que aproximadamente um em cada quatro clientes encerrou seu relacionamento com a empresa.
+**🔗 Acesse o projeto:**
 
-Outro resultado relevante é que os clientes que cancelaram apresentaram mensalidades médias superiores às dos clientes ativos em todas as modalidades de contrato. Essa diferença aumenta conforme o prazo contratual se torna maior:
+📊 **Dashboard interativo:**  
+https://app.powerbi.com/view?r=eyJrIjoiZjMwNWRiOGMtYmRiZS00YzM2LWIxNzgtODM3YTM2NGMwMGMxIiwidCI6IjEzYTFmMjU2LWVlODQtNGFkNi04NjAyLTM2M2ZkYzIzN2JkNyJ9
 
-- **Contrato mensal:** diferença de 18,80%.
-- **Contrato de um ano:** diferença intermediária.
-- **Contrato de dois anos:** diferença de 44,60%.
+💻 **Repositório no GitHub:**  
+https://github.com/charlitonSN/telco-customer-churn
 
-Esse resultado indica uma associação entre mensalidades mais elevadas e o cancelamento, observada em todas as modalidades contratuais.
+📁 **Base de dados (Kaggle):**  
+https://www.kaggle.com/datasets/blastchar/telco-customer-churn
 
-### 2. Perfil dos clientes
+O desenvolvimento desse projeto contribuiu para aprofundar meus conhecimentos em análise exploratória, modelagem de dados, criação de indicadores e visualização de informações, reforçando a importância de investigar os dados antes de apresentar conclusões.
 
-A análise das características dos consumidores mostrou que os clientes idosos e aqueles que não possuem dependentes apresentam maiores taxas de cancelamento.
-
-Esses resultados ajudam a identificar segmentos que merecem atenção em estratégias de retenção, embora não permitam afirmar que essas características, isoladamente, provoquem o cancelamento.
-
-### 3. Tempo de relacionamento
-
-O tempo de permanência do cliente na empresa apresenta uma relação inversa com a taxa de cancelamento: quanto maior o tempo de relacionamento, menor a taxa observada.
-
-- **Clientes com até 1 ano de relacionamento:** taxa de cancelamento de 47,44%.
-- **Clientes com 5 a 6 anos de relacionamento:** taxa de cancelamento de 6,61%.
-
-Também foi identificada uma concentração expressiva de cancelamentos entre clientes recentes e com contratos mensais. Esse grupo representa **51,35% do total de clientes que cancelaram**, evidenciando a importância do período inicial do relacionamento e da modalidade contratual na análise do churn.
-
-### 4. Modalidade de pagamento
-
-A modalidade **Electronic Check** apresentou a maior taxa de cancelamento, de **45,29%**, destacando-se em relação às demais formas de pagamento.
-
-Esse resultado aponta uma associação relevante entre a modalidade de pagamento utilizada e o comportamento de cancelamento dos clientes.
-
-### 5. Serviços contratados
-
-A quantidade de serviços adicionais contratados também apresentou uma relação importante com o cancelamento: clientes que possuem mais serviços adicionais tendem a apresentar menores taxas de churn.
-
-Esse padrão sugere que um maior nível de utilização dos serviços da empresa pode estar associado a um relacionamento mais duradouro com os clientes.
-
-Entretanto, os clientes que contratam serviços de streaming apresentaram taxas de cancelamento mais elevadas, próximas de **38%**, tanto para Streaming TV quanto para Streaming Movies.
-
-Além disso, aproximadamente **78% dos clientes possuem algum plano de internet**, demonstrando a ampla participação desse serviço na base analisada.
-
-## Conclusão
-
-A análise evidencia que o cancelamento de clientes não está distribuído de maneira uniforme entre os segmentos avaliados. Os maiores índices estão associados a clientes com pouco tempo de relacionamento, contratos mensais, mensalidades mais elevadas e pagamento por Electronic Check.
-
-Por outro lado, clientes com maior tempo de permanência e que contratam mais serviços adicionais apresentam menores taxas de cancelamento.
-
-Os resultados reforçam a importância de acompanhar especialmente os clientes nos primeiros meses de relacionamento, além de investigar as características dos contratos, os valores cobrados e os serviços utilizados.
-
-## Ferramentas utilizadas
-
-- **Power BI:** tratamento, modelagem e visualização dos dados.
-- **DAX:** criação de medidas e indicadores para análise do churn.
-- **Power Query:** preparação e transformação dos dados.
-
-## Relatório
-
-O dashboard desenvolvido está disponível no arquivo PDF deste repositório, contendo três páginas de análise:
-
-1. Visão geral do cancelamento.
-2. Perfil dos clientes.
-3. Análise dos serviços contratados.
+#PowerBI #AnaliseDeDados #DataAnalytics #BusinessIntelligence #DAX #PowerQuery #GitHub #Portfolio
